@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { LogoHorizontal } from '@/components/Logo';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Menu, X, Sun, Moon, Shield } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -21,12 +22,8 @@ export function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <Shield className="w-8 h-8 text-primary transition-transform group-hover:scale-110" />
-            <span className="font-display text-2xl font-bold tracking-wider">
-              <span className="text-foreground">Pro</span>
-              <span className="text-primary">Worldz</span>
-            </span>
+          <Link to="/" className="group">
+            <LogoHorizontal />
           </Link>
 
           {/* Desktop Navigation */}

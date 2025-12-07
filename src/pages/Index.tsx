@@ -75,8 +75,8 @@ const Index = () => {
               <span className="text-sm font-medium text-primary">Next-Gen Cybersecurity Training</span>
             </div>
             
-            <div className="animate-slide-up delay-100 mb-6">
-              <Logo size="xl" className="justify-center flex" />
+            <div className="animate-slide-up delay-100 mb-8">
+              <Logo size="hero" />
             </div>
             
             <h1 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-6 animate-slide-up delay-100">
