@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/Logo';
 import { Shield, Code, Brain, Lock, Users, Award, ChevronRight, Zap, Target, Globe } from 'lucide-react';
 
 const features = [
@@ -74,12 +75,14 @@ const Index = () => {
               <span className="text-sm font-medium text-primary">Next-Gen Cybersecurity Training</span>
             </div>
             
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up delay-100">
-              <span className="text-foreground">Think Own.</span>
+            <div className="animate-slide-up delay-100 mb-6">
+              <Logo size="xl" className="justify-center flex" />
+            </div>
+            
+            <h1 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-6 animate-slide-up delay-100">
+              <span className="text-muted-foreground">Your Gateway to</span>
               <br />
-              <span className="text-foreground">Build Own.</span>
-              <br />
-              <span className="text-gradient">Next Thing Own.</span>
+              <span className="text-gradient">Cybersecurity Excellence</span>
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-slide-up delay-200">
