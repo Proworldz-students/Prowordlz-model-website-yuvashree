@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Shield, Mail, Phone, MapPin, Instagram } from 'lucide-react';
+import { LogoHorizontal } from '@/components/Logo';
+import { Mail, Phone, MapPin, Instagram } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -8,12 +9,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2">
-              <Shield className="w-8 h-8 text-primary" />
-              <span className="font-display text-2xl font-bold tracking-wider">
-                <span className="text-foreground">Pro</span>
-                <span className="text-primary">Worldz</span>
-              </span>
+            <Link to="/">
+              <LogoHorizontal />
             </Link>
             <p className="text-muted-foreground">
               Think Own. Build Own. Next Thing Own.
