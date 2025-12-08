@@ -1,26 +1,7 @@
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { Shield, Target, Users, Award, Lightbulb, Heart, ChevronRight, Quote } from 'lucide-react';
-
-const achievements = [
-  {
-    title: 'Prince Sri Venkateshwara College, Ponmar',
-    description: 'Cybersecurity Event',
-  },
-  {
-    title: 'Amit University',
-    description: 'Cybersecurity & Tech Awareness Program',
-  },
-  {
-    title: "Women's Safety Workshop",
-    description: 'Cybersecurity Training Sessions',
-  },
-  {
-    title: 'Education Trust',
-    description: 'Awareness & Training Programs',
-  },
-];
+import { Shield, Target, Users, Lightbulb, Heart, ChevronRight, Quote } from 'lucide-react';
 
 const values = [
   {
@@ -44,6 +25,7 @@ const values = [
     description: 'Our instructors are passionate about sharing knowledge and empowering students.',
   },
 ];
+
 
 const About = () => {
   return (
@@ -153,44 +135,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* Achievements Section */}
-      <section className="py-24 bg-card/50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-6">
-              <Award className="w-8 h-8 text-primary" />
-            </div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-              Our <span className="text-primary">Achievements</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              We are proud to have conducted impactful events, workshops, and training 
-              programs across institutions and organizations.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {achievements.map((achievement, index) => (
-              <div
-                key={index}
-                className="p-6 rounded-xl bg-card border border-border flex items-start gap-4"
-              >
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Award className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">
-                    {achievement.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {achievement.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Founder Quote */}
       <section className="py-24">
