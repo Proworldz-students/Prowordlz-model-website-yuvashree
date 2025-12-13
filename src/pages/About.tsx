@@ -1,7 +1,8 @@
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { Shield, Target, Users, Lightbulb, Heart, ChevronRight, Quote } from 'lucide-react';
+import { Target, Users, Lightbulb, Heart, ChevronRight, Quote } from 'lucide-react';
+import aboutStoryImage from '@/assets/about-story.jpg';
 
 const values = [
   {
@@ -69,8 +70,12 @@ const About = () => {
                 </p>
               </div>
               <div className="relative">
-                <div className="aspect-square rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
-                  <Shield className="w-24 h-24 text-primary/40" />
+                <div className="rounded-2xl overflow-hidden border border-primary/30">
+                  <img 
+                    src={aboutStoryImage} 
+                    alt="Cybersecurity expert at work" 
+                    className="w-full h-auto object-cover"
+                  />
                 </div>
               </div>
             </div>
