@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
-import { Shield, Code, Brain, Lock, Users, Award, ChevronRight, Zap, Target, Globe } from 'lucide-react';
+import { Shield, Code, Brain, Lock, ChevronRight, Target, Globe } from 'lucide-react';
+import logo from '@/assets/logo.png';
 
 const features = [
   {
@@ -40,6 +41,7 @@ const courses = [
     duration: '1 Day Intensive',
     level: 'Beginner to Advanced',
     highlight: true,
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=200&h=120&fit=crop',
   },
   {
     title: 'Ethical Hacking Masterclass',
@@ -47,6 +49,7 @@ const courses = [
     duration: '8 Weeks',
     level: 'Intermediate',
     highlight: false,
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=200&h=120&fit=crop',
   },
   {
     title: 'Full Stack Development',
@@ -54,45 +57,33 @@ const courses = [
     duration: '12 Weeks',
     level: 'Beginner',
     highlight: false,
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=200&h=120&fit=crop',
   },
 ];
 
 const Index = () => {
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Elements */}
-        <div className="absolute inset-0 cyber-grid opacity-20" />
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-float delay-300" />
+      {/* Hero Section - Simple with just logo */}
+      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 cyber-grid opacity-10" />
+        <div className="absolute top-1/3 left-1/3 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8 animate-slide-up">
-              <Zap className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Next-Gen Cybersecurity Training</span>
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="animate-slide-up mb-8">
+              <img 
+                src={logo} 
+                alt="ProWorldz" 
+                className="h-32 md:h-40 mx-auto"
+              />
             </div>
             
-            <div className="animate-slide-up delay-100 mb-8">
-              <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold tracking-wider">
-                <span className="text-foreground">Pro</span>
-                <span className="text-primary">Worldz</span>
-              </h1>
-            </div>
-            
-            <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-6 animate-slide-up delay-100">
-              <span className="text-muted-foreground">Your Gateway to</span>
-              <br />
-              <span className="text-gradient">Cybersecurity Excellence</span>
-            </h2>
-            
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-slide-up delay-200">
-              Empowering the next generation of cybersecurity professionals with practical, 
-              industry-ready skills. Join 1000+ students who transformed their digital future.
+            <p className="text-lg text-muted-foreground mb-8 animate-slide-up delay-100">
+              Your Gateway to Cybersecurity Excellence
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-300">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-200">
               <Link to="/courses">
                 <Button variant="hero" size="lg">
                   Explore Courses
@@ -172,39 +163,44 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {courses.map((course, index) => (
               <div
                 key={index}
-                className={`relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 ${
+                className={`relative p-6 rounded-xl border transition-all duration-300 hover:-translate-y-2 ${
                   course.highlight
                     ? 'bg-gradient-to-br from-primary/10 to-primary/5 border-primary/50 glow-primary'
                     : 'bg-card border-border hover:border-primary/30'
                 }`}
               >
                 {course.highlight && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full">
-                    FLAGSHIP PROGRAM
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full">
+                    FLAGSHIP
                   </div>
                 )}
-                <h3 className="font-display font-bold text-xl mb-3 text-foreground">
+                <img 
+                  src={course.image} 
+                  alt={course.title}
+                  className="w-full h-24 object-cover rounded-lg mb-4"
+                />
+                <h3 className="font-display font-bold text-lg mb-2 text-foreground">
                   {course.title}
                 </h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-muted-foreground text-sm mb-4">
                   {course.description}
                 </p>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
+                <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
                   <span className="flex items-center gap-1">
-                    <Target className="w-4 h-4 text-primary" />
+                    <Target className="w-3 h-3 text-primary" />
                     {course.duration}
                   </span>
                   <span className="flex items-center gap-1">
-                    <Globe className="w-4 h-4 text-primary" />
+                    <Globe className="w-3 h-3 text-primary" />
                     {course.level}
                   </span>
                 </div>
                 <Link to="/courses">
-                  <Button variant={course.highlight ? 'default' : 'outline'} className="w-full">
+                  <Button variant={course.highlight ? 'default' : 'outline'} size="sm" className="w-full">
                     Learn More
                   </Button>
                 </Link>
