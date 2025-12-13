@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Shield, Code, Brain, Lock, ChevronRight, Target, Globe } from 'lucide-react';
-import logo from '@/assets/logo.png';
+
 
 const features = [
   {
@@ -72,11 +72,10 @@ const Index = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl mx-auto text-center">
             <div className="animate-slide-up mb-8">
-              <img 
-                src={logo} 
-                alt="ProWorldz" 
-                className="h-32 md:h-40 mx-auto"
-              />
+              <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold tracking-wider">
+                <span className="text-foreground">Pro</span>
+                <span className="text-primary">Worldz</span>
+              </h1>
             </div>
             
             <p className="text-lg text-muted-foreground mb-8 animate-slide-up delay-100">
