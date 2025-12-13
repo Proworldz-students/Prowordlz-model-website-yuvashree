@@ -15,6 +15,7 @@ const courses = [
     level: 'All Levels',
     highlights: ['Bug Bounty Fundamentals', 'Vulnerability Discovery', 'Real-world Labs', 'Certificate'],
     featured: true,
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=120&h=80&fit=crop',
   },
   {
     id: 2,
@@ -27,6 +28,7 @@ const courses = [
     level: 'Intermediate',
     highlights: ['Penetration Testing', 'Network Security', 'Web App Security', 'CTF Challenges'],
     featured: false,
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=120&h=80&fit=crop',
   },
   {
     id: 3,
@@ -39,6 +41,7 @@ const courses = [
     level: 'Beginner',
     highlights: ['React & Node.js', 'Database Design', 'API Development', 'Deployment'],
     featured: false,
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=120&h=80&fit=crop',
   },
   {
     id: 4,
@@ -51,6 +54,7 @@ const courses = [
     level: 'Intermediate',
     highlights: ['Python for AI', 'Neural Networks', 'Computer Vision', 'NLP'],
     featured: false,
+    image: 'https://images.unsplash.com/photo-1677442135136-760c813028c0?w=120&h=80&fit=crop',
   },
   {
     id: 5,
@@ -63,6 +67,7 @@ const courses = [
     level: 'Intermediate',
     highlights: ['Arduino & Raspberry Pi', 'Sensor Integration', 'Cloud Connectivity', 'Security'],
     featured: false,
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=120&h=80&fit=crop',
   },
   {
     id: 6,
@@ -75,6 +80,7 @@ const courses = [
     level: 'Beginner',
     highlights: ['Threat Awareness', 'Safe Practices', 'Social Engineering', 'Data Protection'],
     featured: false,
+    image: 'https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=120&h=80&fit=crop',
   },
 ];
 
@@ -119,6 +125,11 @@ const Courses = () => {
                 <div className={`${course.featured ? 'lg:flex lg:items-start lg:gap-12' : ''}`}>
                   <div className={`${course.featured ? 'lg:flex-1' : ''}`}>
                     <div className="flex items-start gap-4 mb-6">
+                      <img 
+                        src={course.image} 
+                        alt={course.title}
+                        className="w-16 h-12 object-cover rounded-lg flex-shrink-0"
+                      />
                       <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <course.icon className="w-7 h-7 text-primary" />
                       </div>
