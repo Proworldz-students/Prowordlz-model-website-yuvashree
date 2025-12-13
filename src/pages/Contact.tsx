@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Mail, Phone, MapPin, Instagram, Send, MessageSquare } from 'lucide-react';
+import officeImage from '@/assets/office-location.jpg';
 
 const contactInfo = [
   {
@@ -223,20 +224,36 @@ const Contact = () => {
       {/* Map Section */}
       <section className="py-16 bg-card/50">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
+          <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-2xl font-bold mb-4 text-foreground">
               Find <span className="text-primary">Us</span>
             </h2>
-            <p className="text-muted-foreground mb-8">
+            <p className="text-muted-foreground mb-6">
               Visit our office in Kovalam, Chengalpattu
             </p>
-            <div className="aspect-video rounded-2xl overflow-hidden border border-border bg-muted flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />
-                <p className="text-foreground font-medium">Kovalam, Chengalpattu 603112</p>
-                <p className="text-muted-foreground">Tamil Nadu, India</p>
+            <a 
+              href="https://maps.google.com/?q=Kovalam,Chengalpattu" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="block group"
+            >
+              <div className="relative rounded-xl overflow-hidden border border-border hover:border-primary/50 transition-all duration-300 max-w-md mx-auto">
+                <img 
+                  src={officeImage} 
+                  alt="ProWorldz Office Location" 
+                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent flex items-end justify-center p-4">
+                  <div className="text-center">
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <MapPin className="w-4 h-4 text-primary" />
+                      <p className="text-foreground font-medium text-sm">Kovalam, Chengalpattu 603112</p>
+                    </div>
+                    <p className="text-muted-foreground text-xs">Tamil Nadu, India</p>
+                  </div>
+                </div>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>
