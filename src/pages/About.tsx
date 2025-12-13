@@ -70,9 +70,8 @@ const About = () => {
               </div>
               <div className="relative">
                 <div className="aspect-square rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center">
-                  <Shield className="w-32 h-32 text-primary/50" />
+                  <Shield className="w-24 h-24 text-primary/40" />
                 </div>
-                <div className="absolute -bottom-4 -right-4 w-24 h-24 rounded-xl bg-primary/10 border border-primary/30" />
               </div>
             </div>
           </div>

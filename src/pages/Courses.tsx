@@ -1,86 +1,56 @@
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { Shield, Code, Brain, Cpu, Globe, Lock, Clock, Users, Star, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 const courses = [
   {
     id: 1,
-    icon: Shield,
     title: 'Bug Hunter Elite',
-    description: 'Our signature one-day intensive program that transforms beginners into ethical hackers. Learn to discover vulnerabilities, understand bug bounty platforms, and start earning.',
-    duration: '1 Day Intensive',
-    students: '500+',
-    rating: '4.9',
-    level: 'All Levels',
-    highlights: ['Bug Bounty Fundamentals', 'Vulnerability Discovery', 'Real-world Labs', 'Certificate'],
+    description: 'Our flagship one-day intensive program to transform beginners into ethical hackers.',
+    highlights: ['Discover vulnerabilities and security flaws', 'Understand bug bounty platforms', 'Learn ethical hacking techniques', 'Turn hacking into income opportunity'],
     featured: true,
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=120&h=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=200&fit=crop',
   },
   {
     id: 2,
-    icon: Lock,
-    title: 'Ethical Hacking Masterclass',
-    description: 'Comprehensive cybersecurity training covering penetration testing, network security, and advanced exploitation techniques with hands-on labs.',
-    duration: '8 Weeks',
-    students: '300+',
-    rating: '4.8',
-    level: 'Intermediate',
-    highlights: ['Penetration Testing', 'Network Security', 'Web App Security', 'CTF Challenges'],
+    title: 'Cybersecurity & Ethical Hacking',
+    description: 'Comprehensive training in cybersecurity fundamentals and ethical hacking practices.',
+    highlights: ['Network security fundamentals', 'Penetration testing techniques', 'Security assessment tools', 'Real-world attack scenarios'],
     featured: false,
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=120&h=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=200&fit=crop',
   },
   {
     id: 3,
-    icon: Code,
-    title: 'Full Stack Web Development',
-    description: 'Build modern, responsive web applications from scratch using the latest technologies. Master front-end and back-end development.',
-    duration: '12 Weeks',
-    students: '250+',
-    rating: '4.7',
-    level: 'Beginner',
-    highlights: ['React & Node.js', 'Database Design', 'API Development', 'Deployment'],
+    title: 'Web & App Development',
+    description: 'Master modern web and application development with hands-on projects.',
+    highlights: ['Full-stack development', 'Modern frameworks and tools', 'Responsive design principles', 'Deployment and hosting'],
     featured: false,
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=120&h=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=200&fit=crop',
   },
   {
     id: 4,
-    icon: Brain,
     title: 'AI & Machine Learning',
-    description: 'Dive into artificial intelligence and machine learning. Build intelligent systems and understand how AI is transforming industries.',
-    duration: '10 Weeks',
-    students: '150+',
-    rating: '4.8',
-    level: 'Intermediate',
-    highlights: ['Python for AI', 'Neural Networks', 'Computer Vision', 'NLP'],
+    description: 'Build intelligent systems and understand how AI is transforming industries.',
+    highlights: ['Python for AI', 'Neural Networks', 'Computer Vision', 'Natural Language Processing'],
     featured: false,
-    image: 'https://images.unsplash.com/photo-1677442135136-760c813028c0?w=120&h=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1677442135136-760c813028c0?w=400&h=200&fit=crop',
   },
   {
     id: 5,
-    icon: Cpu,
     title: 'IoT Development',
-    description: 'Learn to build Internet of Things solutions. Connect hardware with software and create smart, connected devices.',
-    duration: '6 Weeks',
-    students: '100+',
-    rating: '4.6',
-    level: 'Intermediate',
-    highlights: ['Arduino & Raspberry Pi', 'Sensor Integration', 'Cloud Connectivity', 'Security'],
+    description: 'Learn to build Internet of Things solutions with connected devices.',
+    highlights: ['Arduino & Raspberry Pi', 'Sensor Integration', 'Cloud Connectivity', 'IoT Security'],
     featured: false,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=120&h=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=200&fit=crop',
   },
   {
     id: 6,
-    icon: Globe,
-    title: 'Cybersecurity Awareness Workshop',
-    description: 'Essential cybersecurity knowledge for everyone. Learn to protect yourself and your organization from cyber threats.',
-    duration: '1 Day',
-    students: '400+',
-    rating: '4.9',
-    level: 'Beginner',
+    title: 'Cybersecurity Awareness',
+    description: 'Essential cybersecurity knowledge for everyone to stay safe online.',
     highlights: ['Threat Awareness', 'Safe Practices', 'Social Engineering', 'Data Protection'],
     featured: false,
-    image: 'https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=120&h=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=400&h=200&fit=crop',
   },
 ];
 
@@ -106,84 +76,51 @@ const Courses = () => {
       {/* Courses Grid */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.map((course) => (
               <div
                 key={course.id}
-                className={`relative p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
-                  course.featured
-                    ? 'bg-gradient-to-br from-primary/10 to-primary/5 border-primary/50 lg:col-span-2'
-                    : 'bg-card border-border hover:border-primary/30'
-                }`}
+                className="relative rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
               >
-                {course.featured && (
-                  <div className="absolute -top-3 left-8 px-4 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full">
-                    FLAGSHIP PROGRAM
-                  </div>
-                )}
-
-                <div className={`${course.featured ? 'lg:flex lg:items-start lg:gap-12' : ''}`}>
-                  <div className={`${course.featured ? 'lg:flex-1' : ''}`}>
-                    <div className="flex items-start gap-4 mb-6">
-                      <img 
-                        src={course.image} 
-                        alt={course.title}
-                        className="w-16 h-12 object-cover rounded-lg flex-shrink-0"
-                      />
-                      <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <course.icon className="w-7 h-7 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="font-display font-bold text-xl md:text-2xl mb-2 text-foreground">
-                          {course.title}
-                        </h3>
-                        <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <Clock className="w-4 h-4" />
-                            {course.duration}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Users className="w-4 h-4" />
-                            {course.students} students
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Star className="w-4 h-4 text-primary" />
-                            {course.rating}
-                          </span>
-                        </div>
-                      </div>
+                {/* Course Image */}
+                <div className="relative h-44 overflow-hidden">
+                  <img 
+                    src={course.image} 
+                    alt={course.title}
+                    className="w-full h-full object-cover"
+                  />
+                  {course.featured && (
+                    <div className="absolute top-3 right-3 px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full">
+                      Flagship Program
                     </div>
+                  )}
+                </div>
 
-                    <p className="text-muted-foreground mb-6">
-                      {course.description}
-                    </p>
+                {/* Course Content */}
+                <div className="p-6">
+                  <h3 className="font-display font-bold text-lg mb-2 text-foreground">
+                    {course.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    {course.description}
+                  </p>
 
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {course.highlights.map((highlight, index) => (
-                        <span
-                          key={index}
-                          className="px-3 py-1 text-sm bg-secondary text-secondary-foreground rounded-full"
-                        >
-                          {highlight}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  {/* Highlights */}
+                  <ul className="space-y-2 mb-6">
+                    {course.highlights.map((highlight, index) => (
+                      <li key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <span className="text-primary mt-1">•</span>
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
 
-                  <div className={`${course.featured ? 'lg:w-64 lg:flex-shrink-0' : ''}`}>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-sm font-medium text-primary">{course.level}</span>
-                    </div>
-                    <Link to="/signup">
-                      <Button 
-                        variant={course.featured ? 'hero' : 'default'} 
-                        className="w-full"
-                      >
-                        Enroll Now
-                        <ChevronRight className="w-4 h-4" />
-                      </Button>
-                    </Link>
-                  </div>
+                  <Link to="/signup">
+                    <Button variant="default" className="w-full bg-primary hover:bg-primary/90">
+                      Enroll Now
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  </Link>
                 </div>
               </div>
             ))}
