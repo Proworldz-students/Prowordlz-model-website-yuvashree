@@ -232,8 +232,8 @@ const Contact = () => {
               Visit our office in Kovalam, Chengalpattu
             </p>
             <a 
-              href="https://maps.google.com/?q=Kovalam,Chengalpattu" 
-              target="_blank" 
+              href="https://www.google.com/maps?q=12.7914,80.2542&z=15" 
+              target="_blank"
               rel="noopener noreferrer"
               className="block group"
             >
