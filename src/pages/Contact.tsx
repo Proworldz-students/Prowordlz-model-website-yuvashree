@@ -235,7 +235,11 @@ const Contact = () => {
               href="https://www.google.com/maps?q=12.7914,80.2542&z=15" 
               target="_blank"
               rel="noopener noreferrer"
-              className="block group"
+              className="block group cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault();
+                window.open('https://www.google.com/maps?q=12.7914,80.2542&z=15', '_blank');
+              }}
             >
               <div className="relative rounded-xl overflow-hidden border border-border hover:border-primary/50 transition-all duration-300 max-w-md mx-auto">
                 <img 
