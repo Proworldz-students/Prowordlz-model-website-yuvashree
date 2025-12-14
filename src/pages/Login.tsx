@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Shield, Mail, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import logoImage from '@/assets/logo.png';
 
 const Login = () => {
   const { toast } = useToast();
@@ -49,8 +50,8 @@ const Login = () => {
           </Link>
 
           <div className="mb-8">
-            <Link to="/" className="flex items-center gap-2 mb-6">
-              <Shield className="w-8 h-8 text-primary" />
+            <Link to="/" className="flex items-center gap-3 mb-6">
+              <img src={logoImage} alt="ProWorldz Logo" className="w-10 h-10 object-contain" />
               <span className="font-display text-2xl font-bold tracking-wider">
                 <span className="text-foreground">Pro</span>
                 <span className="text-primary">Worldz</span>
@@ -150,7 +151,7 @@ const Login = () => {
       <div className="hidden lg:flex flex-1 bg-gradient-to-br from-primary/10 via-background to-primary/5 items-center justify-center relative overflow-hidden">
         <div className="absolute inset-0 cyber-grid opacity-20" />
         <div className="relative z-10 text-center px-8">
-          <Shield className="w-24 h-24 text-primary mx-auto mb-8 animate-pulse-glow" />
+          <img src={logoImage} alt="ProWorldz Logo" className="w-32 h-32 object-contain mx-auto mb-8 animate-pulse-glow" />
           <h2 className="font-display text-4xl font-bold mb-4 text-foreground">
             Think Own.<br />Build Own.<br />
             <span className="text-primary">Next Thing Own.</span>
