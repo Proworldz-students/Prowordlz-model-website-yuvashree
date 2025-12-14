@@ -43,6 +43,7 @@ const Contact = () => {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showMap, setShowMap] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -238,7 +239,7 @@ const Contact = () => {
               className="block group cursor-pointer"
               onClick={(e) => {
                 e.preventDefault();
-                window.open('https://www.google.com/maps?q=12.7914,80.2542&z=15', '_blank');
+                setShowMap(true);
               }}
             >
               <div className="relative rounded-xl overflow-hidden border border-border hover:border-primary/50 transition-all duration-300 max-w-md mx-auto">
@@ -258,6 +259,18 @@ const Contact = () => {
                 </div>
               </div>
             </a>
+
+            {showMap && (
+              <div className="mt-6 max-w-md mx-auto rounded-xl overflow-hidden border border-border">
+                <iframe
+                  title="ProWorldz Office on Google Maps"
+                  src="https://www.google.com/maps?q=12.7914,80.2542&z=16&output=embed"
+                  className="w-full h-64 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
